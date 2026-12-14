@@ -32,11 +32,10 @@
   // Atalho para document.getElementById.
   var $ = function (id) { return document.getElementById(id); };
 
-  // Quantidade de kits (o contador de + e −).
-  var qty = 1;
-
-  // Caixas de seleção dos sabores.
-  var saborBoxes = document.querySelectorAll("input[name=sabor]");
+  var listaKits = $("kits-pedido");
+  var modeloKit = listaKits.firstElementChild.cloneNode(true);
+  var MAX_KITS = 50;
+  var kitInicialPreenchido = false;
 
   // Data de hoje no formato AAAA-MM-DD, ajustada ao fuso do usuário.
   // Usada como data mínima do campo "Para quando você precisa?".
@@ -50,14 +49,32 @@
      3. FUNÇÕES AUXILIARES
      ------------------------------------------------------------------ */
 
-  // Peso do kit escolhido (150, 300 ou 500), como texto.
-  function kitValue() { return document.querySelector("input[name=kit]:checked").value; }
+  function kitsDoPedido() {
+    return Array.from(listaKits.children, function (item) {
+      return {
+        tamanho: item.querySelector('[name="kit"]').value,
+        sabor: item.querySelector('[name="sabor"]')
+      };
+    });
+  }
 
-  // Lista de sabores marcados. Usa o texto de data-msg quando existe
-  // (ex.: "Maracujá" vira "Maracujá (Bala de Ouro)" na mensagem).
-  function sabores() {
-    return Array.prototype.filter.call(saborBoxes, function (b) { return b.checked; })
-      .map(function (b) { return b.getAttribute("data-msg") || b.value; });
+  function pesoTotal(kits) {
+    return kits.reduce(function (soma, kit) { return soma + Number(kit.tamanho); }, 0);
+  }
+
+  function adicionarKit(tamanho) {
+    var item = listaKits.firstElementChild;
+    // O primeiro card do catálogo preenche a linha inicial se ela ainda estiver vazia.
+    if (!tamanho || kitInicialPreenchido || listaKits.children.length !== 1 || item.querySelector('[name="sabor"]').value) {
+      if (listaKits.children.length >= MAX_KITS) return;
+      item = modeloKit.cloneNode(true);
+      listaKits.appendChild(item);
+    }
+    var seletor = item.querySelector('[name="kit"]');
+    if (tamanho) seletor.value = tamanho;
+    kitInicialPreenchido = true;
+    render();
+    seletor.focus();
   }
 
   // Formata gramas: 300 vira "300g" e 1500 vira "1,5 kg".
@@ -82,17 +99,19 @@
   //                  (\u0001 e \u0002), que o render() transforma em destaque dourado.
   // holes = false -> modo envio: sem lacunas (o formulário já foi validado).
   function build(holes) {
-    var nome = $("nome").value.trim(), k = kitValue(), s = sabores();
-    var total = peso(parseInt(k, 10) * qty);
+    var nome = $("nome").value.trim();
+    var kits = kitsDoPedido();
     var hole = function (t) { return holes ? "\u0001" + t + "\u0002" : ""; };
     var linhas = [
       "Olá, Silvana Balas!",
       "Meu nome é " + (nome || hole("seu nome")) + ".",
-      "Quero encomendar um kit de Natal:",
+      "Quero encomendar para o Natal:",
       "",
-      "• Kit: " + KITS[k] + " — " + k + "g",
-      "• Sabores: " + (s.length ? s.join(", ") : hole("escolha ao menos um sabor")),
-      "• Quantidade: " + qty + (qty === 1 ? " kit" : " kits") + " (" + total + " no total)"
+      ...kits.map(function (kit, index) {
+        return "• " + (index + 1) + ". " + KITS[kit.tamanho] + " (" + peso(Number(kit.tamanho)) +
+          ") — " + (kit.sabor.value || hole("escolha o sabor"));
+      }),
+      "• Total: " + kits.length + (kits.length === 1 ? " kit" : " kits") + " · " + peso(pesoTotal(kits))
     ];
 
     // Campos opcionais: só entram na mensagem se foram preenchidos.
@@ -113,59 +132,71 @@
   // Redesenha tudo o que depende do formulário: contador, total, aviso de status,
   // prévia da mensagem e o estado dos cards de kit. É chamada a cada alteração.
   function render() {
-    var k = kitValue(), s = sabores();
+    var kits = kitsDoPedido();
+    var quantidade = kits.length + (kits.length === 1 ? " kit" : " kits");
+    var total = quantidade + " · " + peso(pesoTotal(kits));
+    if ($("total").textContent !== total) $("total").textContent = total;
+    $("add-kit").disabled = kits.length >= MAX_KITS;
 
-    // Contador e caixa de total (peso + sabores escolhidos).
-    $("qtd").textContent = qty;
-    $("total").innerHTML = "<span><b>" + peso(parseInt(k, 10) * qty) + "</b> de balas artesanais</span><span>" +
-      (s.length ? esc(s.join(", ")) : "Escolha os sabores acima") + "</span>";
+    Array.from(listaKits.children).forEach(function (item, index) {
+      item.querySelector("legend").textContent = "Kit " + (index + 1);
+      var remover = item.querySelector(".kit-remove");
+      remover.hidden = kits.length === 1;
+      remover.setAttribute("aria-label", "Remover kit " + (index + 1));
+    });
 
-    // Aviso acima do botão: diz o que falta ou que está tudo pronto.
     var falta = [];
     if (!$("nome").value.trim()) falta.push("seu nome");
-    if (!s.length) falta.push("ao menos um sabor");
+    if (kits.some(function (kit) { return !kit.sabor.value; })) falta.push("o sabor de cada kit");
     var st = $("status"), txt = falta.length ? "Falta: " + falta.join(" e ") + "." : "Tudo pronto. É só enviar.";
-    if (st.textContent !== txt) st.textContent = txt; // só troca o texto se mudou (evita leitura repetida por leitor de tela)
+    if (st.textContent !== txt) st.textContent = txt;
     st.className = "status " + (falta.length ? "todo" : "ok");
 
     // Prévia da mensagem: as lacunas (\u0001 ... \u0002) viram <span class="ph-t">[...]</span>.
     $("msg").innerHTML = esc(build(true)).replace(/\u0001/g, '<span class="ph-t">[').replace(/\u0002/g, "]</span>");
 
-    // Cards de kit: marca o escolhido e troca o texto do botão.
-    Array.prototype.forEach.call(document.querySelectorAll(".kit"), function (el) {
-      var on = el.getAttribute("data-kit") === k;
-      el.setAttribute("data-on", on);
-      var b = el.querySelector(".pick");
-      b.textContent = on ? "Kit escolhido" : "Escolher este kit";
-      b.setAttribute("aria-pressed", on);
+    document.querySelectorAll(".kit").forEach(function (card) {
+      var tamanho = card.getAttribute("data-kit");
+      var escolhido = kits.some(function (kit) { return kit.tamanho === tamanho && kit.sabor.value; });
+      card.setAttribute("data-on", escolhido);
+      card.querySelector(".pick").disabled = kits.length >= MAX_KITS;
     });
   }
-
 
   /* ------------------------------------------------------------------
      6. EVENTOS
      ------------------------------------------------------------------ */
 
-  // Botão "Escolher este kit" dos cards: marca o kit no formulário e leva até o pedido.
-  Array.prototype.forEach.call(document.querySelectorAll(".pick"), function (b) {
-    b.addEventListener("click", function () {
-      document.querySelector("input[name=kit][value='" + b.getAttribute("data-pick") + "']").checked = true;
-      render();
-      $("pedido").scrollIntoView();
+  document.querySelectorAll(".pick").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      adicionarKit(botao.getAttribute("data-pick"));
     });
+  });
+
+  $("add-kit").addEventListener("click", function () { adicionarKit(); });
+
+  listaKits.addEventListener("click", function (evento) {
+    var botao = evento.target.closest(".kit-remove");
+    if (!botao || listaKits.children.length === 1) return;
+    var item = botao.closest(".kit-order-item");
+    var vizinho = item.nextElementSibling || item.previousElementSibling;
+    item.remove();
+    if (!listaKits.querySelector('[aria-invalid="true"]')) $("e-sab").textContent = "";
+    render();
+    vizinho.querySelector('[name="kit"]').focus();
   });
 
   // Qualquer alteração no formulário: limpa o erro do campo que mudou e redesenha.
   $("form").addEventListener("input", function (e) {
-    if (e.target.name === "sabor") $("e-sab").textContent = "";
+    if (e.target.name === "kit") kitInicialPreenchido = true;
+    if (e.target.name === "sabor") {
+      if (e.target.value) e.target.removeAttribute("aria-invalid");
+      if (!listaKits.querySelector('[aria-invalid="true"]')) $("e-sab").textContent = "";
+    }
     if (e.target.id === "nome") { $("e-nome").textContent = ""; e.target.removeAttribute("aria-invalid"); }
     if (e.target.id === "data") { $("e-data").textContent = ""; e.target.removeAttribute("aria-invalid"); }
     render();
   });
-
-  // Contador de kits (mínimo 1, máximo 50).
-  $("inc").addEventListener("click", function () { qty = Math.min(50, qty + 1); render(); });
-  $("dec").addEventListener("click", function () { qty = Math.max(1, qty - 1); render(); });
 
 
   /* ------------------------------------------------------------------
@@ -183,16 +214,22 @@
       $("nome").setAttribute("aria-invalid", "true"); primeiro = $("nome");
     }
 
-    // Pelo menos um sabor.
-    if (!sabores().length) {
-      $("e-sab").textContent = "Escolha pelo menos um sabor.";
-      primeiro = primeiro || document.querySelector("input[name=sabor]");
+    var semSabor = kitsDoPedido().filter(function (kit) { return !kit.sabor.value; });
+    if (semSabor.length) {
+      $("e-sab").textContent = "Selecione um sabor para cada kit.";
+      semSabor.forEach(function (kit) { kit.sabor.setAttribute("aria-invalid", "true"); });
+      primeiro = primeiro || semSabor[0].sabor;
     }
 
-    // Data (opcional), mas não pode ser anterior a hoje.
-    if ($("data").value && $("data").value < hojeISO) {
-      $("e-data").textContent = "Escolha uma data a partir de hoje.";
-      $("data").setAttribute("aria-invalid", "true"); primeiro = primeiro || $("data");
+    // Se houver erro na data, exibe o campo mesmo com os detalhes recolhidos.
+    var data = $("data");
+    if (data.validity.badInput || data.validity.rangeUnderflow) {
+      $("detalhes-pedido").open = true;
+      $("e-data").textContent = data.validity.badInput
+        ? "Informe uma data completa ou deixe o campo vazio."
+        : "Escolha uma data a partir de hoje.";
+      data.setAttribute("aria-invalid", "true");
+      primeiro = primeiro || data;
     }
 
     if (primeiro) { primeiro.focus(); return; }

@@ -28,7 +28,8 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#topo"><img src="imagens/logo.png" alt="" width="34" height="34"><span>Silvana Balas</span></a>
-    <nav aria-label="Principal">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <nav id="menu-principal" aria-label="Principal">
       <a href="#kits">Kits</a>
       <a href="#sabores">Sabores</a>
       <a href="#pedido">Pedido</a>
@@ -43,9 +44,9 @@
   <!-- ABERTURA: título, chamada e foto -->
   <div class="hero">
     <div class="hero-copy">
-      <div class="eyebrow">Silvana Balas · Itanhandu–MG</div>
-      <h1>Garanta o seu kit antes que a <em>leva de Natal</em> acabe</h1>
-      <p>Produção artesanal em pequenas levas: quem encomenda cedo, presenteia sem pressa. Escolha o seu kit e monte o pedido agora.</p>
+      <div class="eyebrow">Especial de Natal · Itanhandu–MG</div>
+      <h1>Um Natal mais doce, <em>feito à mão</em></h1>
+      <p>Em Itanhandu, preparamos nossas balas de coco em pequenas levas. Escolha os sabores para presentear ou repartir na ceia.</p>
       <a class="btn" href="#pedido">Montar meu pedido de Natal</a>
     </div>
     <div class="hero-photo">
@@ -57,8 +58,9 @@
   <section class="kits-sec" id="kits">
     <div class="wrap">
       <div class="sec-head">
+        <p class="season-label">Um carinho em cada presente</p>
         <h2>Três tamanhos de kit</h2>
-        <p>Em todos eles você escolhe os sabores. O valor e o prazo são combinados com a gente pelo WhatsApp.</p>
+        <p>Cada kit leva um sabor à sua escolha. O valor e o prazo são combinados com a gente pelo WhatsApp.</p>
       </div>
       <div class="kits">
         <article class="kit" data-kit="150" data-on="false">
@@ -70,14 +72,14 @@
           <div class="kit-body">
             <div class="ideal"><small>Ideal para</small><p>Amigo secreto, lembrança de trabalho ou um agradecimento a quem ajudou durante o ano.</p></div>
             <ul class="kit-list">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Você escolhe os sabores</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Um sabor à sua escolha</li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Cartão com mensagem, se quiser</li>
             </ul>
-            <button type="button" class="pick" data-pick="150">Escolher este kit</button>
+            <button type="button" class="pick" data-pick="150">Adicionar este kit</button>
           </div>
         </article>
 
-        <article class="kit" data-kit="300" data-on="true">
+        <article class="kit" data-kit="300" data-on="false">
           <div class="kit-media m2">
             <i class="bg-prestigio"></i>
             <i class="bg-abacaxi"></i>
@@ -85,12 +87,12 @@
             <div class="kit-head"><h3 class="tag">Kit Presente</h3><div class="num">300<small>g</small></div></div>
           </div>
           <div class="kit-body">
-            <div class="ideal"><small>Ideal para</small><p>Presentear família, vizinhos e amigos próximos, com mais de um sabor.</p></div>
+            <div class="ideal"><small>Ideal para</small><p>Presentear família, vizinhos e amigos próximos com uma lembrança feita à mão.</p></div>
             <ul class="kit-list">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Você escolhe os sabores</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Um sabor à sua escolha</li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Cartão com mensagem, se quiser</li>
             </ul>
-            <button type="button" class="pick" data-pick="300">Escolher este kit</button>
+            <button type="button" class="pick" data-pick="300">Adicionar este kit</button>
           </div>
         </article>
 
@@ -104,16 +106,16 @@
             <div class="kit-head"><h3 class="tag">Kit Família</h3><div class="num">500<small>g</small></div></div>
           </div>
           <div class="kit-body">
-            <div class="ideal"><small>Ideal para</small><p>A mesa da ceia e a família reunida, com os sabores que todo mundo gosta.</p></div>
+            <div class="ideal"><small>Ideal para</small><p>A mesa da ceia e a família reunida, com o sabor preferido de todos.</p></div>
             <ul class="kit-list">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Você escolhe os sabores</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Um sabor à sua escolha</li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Cartão com mensagem, se quiser</li>
             </ul>
-            <button type="button" class="pick" data-pick="500">Escolher este kit</button>
+            <button type="button" class="pick" data-pick="500">Adicionar este kit</button>
           </div>
         </article>
       </div>
-      <p class="kits-note">Fotos ilustrativas. Os sabores de cada kit são os que você escolher no pedido.</p>
+      <p class="kits-note">Fotos ilustrativas. O sabor de cada kit é o que você escolher no pedido.</p>
     </div>
   </section>
 
@@ -122,18 +124,17 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Sabores</h2>
-        <p>Todos feitos à mão, em pequenas levas. Você pode escolher mais de um por kit.</p>
+        <p>Todos feitos à mão, em pequenas levas. Quer provar mais de um sabor? Escolha um kit para cada sabor.</p>
       </div>
       <div class="flavors">
-        <figure class="flv"><div class="bg bg-maracuja" role="img" aria-label="Balas de coco recheadas de maracujá" style="background-position:50% 62%"></div><figcaption>Maracujá<small>Bala de Ouro</small></figcaption></figure>
-        <figure class="flv"><div class="bg bg-cafe" role="img" aria-label="Balas de coco de café" style="background-position:50% 66%"></div><figcaption>Café</figcaption></figure>
-        <figure class="flv"><div class="bg bg-ninho" role="img" aria-label="Balas de ninho com Nutella ao lado do pote de Nutella e da lata de leite em pó"></div><figcaption>Ninho com Nutella</figcaption></figure>
-        <figure class="flv"><div class="bg bg-limao" role="img" aria-label="Balas de limão ao lado de limões"></div><figcaption>Limão</figcaption></figure>
-        <figure class="flv"><div class="bg bg-abacaxi" role="img" aria-label="Balas de abacaxi com coco"></div><figcaption>Abacaxi com coco</figcaption></figure>
-        <figure class="flv"><div class="bg bg-prestigio" role="img" aria-label="Balas de prestígio, cobertas de chocolate com recheio de coco"></div><figcaption>Prestígio</figcaption></figure>
-        <figure class="flv brown"><span class="mark" aria-hidden="true">S</span><figcaption>Choco ninho</figcaption></figure>
-        <a class="go" href="#pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Escolha os seus<small>Ir para o pedido</small></a>
-      </div>
+<a class="flavor-card" href="balas.html#maracuja"><img src="imagens/bala-maracuja.jpg" alt="Balas de Maracujá" loading="lazy" width="400" height="400"><span>Maracujá<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#cafe"><img src="imagens/bala-cafe.jpg" alt="Balas de Café" loading="lazy" width="400" height="400"><span>Café<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#ninho"><img src="imagens/bala-ninho-nutella.jpg" alt="Balas de Ninho com Nutella" loading="lazy" width="400" height="400"><span>Ninho com Nutella<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#limao"><img src="imagens/bala-limao.jpg" alt="Balas de Limão" loading="lazy" width="400" height="400"><span>Limão<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#abacaxi"><img src="imagens/bala-abacaxi.jpg" alt="Balas de Abacaxi com coco" loading="lazy" width="400" height="400"><span>Abacaxi com coco<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#prestigio"><img src="imagens/bala-prestigio.jpg" alt="Balas de Prestígio" loading="lazy" width="400" height="400"><span>Prestígio<small>Conheça esta bala →</small></span></a>
+<a class="flavor-card" href="balas.html#choco-ninho"><span class="flavor-placeholder" aria-hidden="true">S</span><span>Choco ninho<small>Conheça esta bala →</small></span></a>
+</div>
     </div>
   </section>
 
@@ -141,8 +142,9 @@
   <section class="order" id="pedido">
     <div class="wrap">
       <div class="sec-head">
+        <p class="season-label">Seu Natal, do seu jeito</p>
         <h2>Monte seu pedido</h2>
-        <p>Ao tocar no botão, você vai direto para o WhatsApp da Silvana Balas com o pedido já preenchido. O valor e o prazo são confirmados no atendimento.</p>
+        <p>Conte para a gente como você quer seu kit. Ao final, você poderá conferir e enviar o pedido pelo WhatsApp. Combinamos o valor e o prazo na conversa.</p>
       </div>
 
       <div class="order-grid">
@@ -161,49 +163,52 @@
           <div class="blk">
             <div class="blk-h"><span class="n" aria-hidden="true">2</span><h3>Kit e sabores</h3></div>
             <div class="blk-body">
-              <fieldset>
-                <legend>Qual kit você quer?</legend>
-                <div class="kitopts">
-                  <label class="kitopt"><input type="radio" name="kit" value="150"><span><b>150g</b><small>Lembrança</small></span></label>
-                  <label class="kitopt"><input type="radio" name="kit" value="300" checked><span><b>300g</b><small>Presente</small></span></label>
-                  <label class="kitopt"><input type="radio" name="kit" value="500"><span><b>500g</b><small>Família</small></span></label>
-                </div>
-              </fieldset>
-
-              <fieldset id="sabores-set" aria-describedby="e-sab">
-                <legend>Qual sabor? <span class="opt">(pode escolher mais de um)</span></legend>
-                <div class="chips">
-                  <label class="chip"><input type="checkbox" name="sabor" value="Maracujá" data-msg="Maracujá (Bala de Ouro)"><span>Maracujá</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Café"><span>Café</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Ninho com Nutella"><span>Ninho com Nutella</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Limão"><span>Limão</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Abacaxi com coco"><span>Abacaxi com coco</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Prestígio"><span>Prestígio</span></label>
-                  <label class="chip"><input type="checkbox" name="sabor" value="Choco ninho"><span>Choco ninho</span></label>
-                </div>
-                <p class="err" id="e-sab" role="alert"></p>
-              </fieldset>
-
-              <div>
-                <span class="lab" id="qtd-l">Quantos kits?</span>
-                <div class="qty-row">
-                  <div class="step" role="group" aria-labelledby="qtd-l">
-                    <button type="button" id="dec" aria-label="Diminuir quantidade">−</button>
-                    <output id="qtd" aria-live="polite">1</output>
-                    <button type="button" id="inc" aria-label="Aumentar quantidade">+</button>
+              <p class="kit-order-hint">Escolha um tamanho e um sabor por kit. Para combinar tamanhos ou sabores, adicione outro kit.</p>
+              <div class="kit-order-list" id="kits-pedido">
+                <fieldset class="kit-order-item">
+                  <legend>Kit 1</legend>
+                  <div class="kit-order-fields">
+                    <label><span class="lab">Tamanho</span>
+                      <select name="kit">
+                        <option value="150">Lembrança · 150 g</option>
+                        <option value="300" selected>Presente · 300 g</option>
+                        <option value="500">Família · 500 g</option>
+                      </select>
+                    </label>
+                    <label><span class="lab">Sabor</span>
+                      <select name="sabor" required aria-describedby="e-sab">
+                        <option value="">Selecione um sabor</option>
+                        <option value="Maracujá (Bala de Ouro)">Maracujá (Bala de Ouro)</option>
+                        <option>Café</option>
+                        <option>Ninho com Nutella</option>
+                        <option>Limão</option>
+                        <option>Abacaxi com coco</option>
+                        <option>Prestígio</option>
+                        <option>Choco ninho</option>
+                      </select>
+                    </label>
                   </div>
-                  <div class="total" id="total"></div>
-                </div>
+                  <button type="button" class="kit-remove" hidden>Remover kit</button>
+                </fieldset>
+              </div>
+              <p class="err" id="e-sab" role="alert"></p>
+              <div class="kit-order-actions">
+                <button class="kit-add" type="button" id="add-kit">Adicionar outro kit</button>
+                <p id="total" aria-live="polite"></p>
               </div>
             </div>
           </div>
 
-          <div class="blk">
-            <div class="blk-h"><span class="n" aria-hidden="true">3</span><h3>Detalhes <span class="opt">(todos opcionais)</span></h3></div>
+          <details class="blk order-details" id="detalhes-pedido">
+            <summary>
+              <span>Detalhes do pedido <small class="opt">(opcional)</small></span>
+              <svg class="order-details-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </summary>
             <div class="blk-body">
-              <div class="f-sm">
+              <div class="order-date">
                 <label class="lab" for="data">Para quando você precisa?</label>
-                <input type="date" id="data" aria-describedby="e-data">
+                <p class="order-date-hint" id="data-ajuda">Informe a data desejada. A Silvana confirma o prazo pelo WhatsApp.</p>
+                <input type="date" id="data" aria-describedby="data-ajuda e-data">
                 <p class="err" id="e-data" role="alert"></p>
               </div>
               <div>
@@ -215,13 +220,13 @@
                 <textarea id="obs" placeholder="Ex.: é para presentear clientes da minha empresa; prefiro retirar no fim de semana."></textarea>
               </div>
             </div>
-          </div>
+          </details>
           <noscript><p class="err" style="display:block">Para montar o pedido aqui, ative o JavaScript. Ou chame direto no <a href="https://wa.me/5535997285274">WhatsApp (35) 99728-5274</a>.</p></noscript>
         </form>
 
         <aside class="preview" aria-labelledby="prev-t">
-          <h3 id="prev-t">Sua mensagem pronta</h3>
-          <p class="sub">Confira como fica. Ao tocar no botão, o WhatsApp abre com essa mensagem já preenchida. É só enviar.</p>
+          <h3 id="prev-t">Confira seu pedido</h3>
+          <p class="sub">Confira os detalhes antes de abrir a conversa com a Silvana.</p>
           <div class="chat">
             <div class="chat-h"><img src="imagens/logo.png" alt="" width="36" height="36"><div><b>Silvana Balas</b><small>(35) 99728-5274</small></div></div>
             <div class="chat-b"><div class="msg" id="msg" role="region" aria-label="Prévia da mensagem"></div></div>
@@ -258,24 +263,40 @@
       <div>
         <h2>Bala boa tem tradição, sabor e qualidade</h2>
         <p>Silvana Camargo faz balas de coco artesanais há mais de 20 anos, com receita própria. Cada leva é produzida em pequena quantidade, e é por isso que o pedido de Natal é melhor feito com antecedência.</p>
-        <blockquote>Meu propósito é proporcionar uma experiência doce, delicada e memorável a cada cliente.</blockquote>
+        <blockquote>Uma receita própria, feita com cuidado para adoçar os encontros de cada família.</blockquote>
       </div>
     </div>
   </section>
 </main>
 
 <!-- ===== RODAPÉ ===== -->
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <a class="brand" href="#topo"><img src="imagens/logo.png" alt="" width="34" height="34"><span>Silvana Balas · Itanhandu–MG</span></a>
-    <div class="links">
-      <a href="https://wa.me/5535997285274" target="_blank" rel="noopener">WhatsApp (35) 99728-5274</a>
-      <a href="https://instagram.com/silvana.balas1" target="_blank" rel="noopener">Instagram @silvana.balas1</a>
+    <div class="footer-main">
+      <div class="footer-intro">
+        <a class="brand" href="#topo"><img src="imagens/logo.png" alt="" width="44" height="44"><span>Silvana Balas</span></a>
+        <p>Balas de coco artesanais, feitas em pequenas levas em Itanhandu–MG.</p>
+        <p class="footer-wish">Para adoçar os encontros deste Natal.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <h2>Conheça</h2>
+        <a href="#kits">Kits de Natal</a>
+        <a href="#sabores">Nossos sabores</a>
+        <a href="#sobre">Nossa história</a>
+      </nav>
+      <div class="footer-contact">
+        <h2>Fale com a gente</h2>
+        <a href="https://wa.me/5535997285274" target="_blank" rel="noopener" class="contact-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.58 14.85L2 22l5.3-1.39A9.96 9.96 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.14.83.84-3.06-.2-.31a8.23 8.23 0 1 1 6.98 3.86Zm4.52-6.17c-.25-.13-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5.11-.11.25-.29.38-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.41-.56-.42h-.48c-.16 0-.43.06-.65.31-.23.25-.86.85-.86 2.07s.88 2.39 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.08 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.47-.29Z"/></svg><span>WhatsApp <small>(35) 99728-5274</small></span></a>
+        <a href="https://instagram.com/silvana.balas1" target="_blank" rel="noopener" class="contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram <small>@silvana.balas1</small></span></a>
+      </div>
     </div>
+    <div class="footer-bottom"><span>Silvana Balas · Itanhandu–MG</span><a href="#topo">Voltar ao início ↑</a></div>
   </div>
 </footer>
 
 <!-- Lógica do pedido e do WhatsApp -->
 <script src="js/main.js"></script>
+<script src="js/site.js"></script>
+<a class="whatsapp-float" href="https://wa.me/5535997285274" target="_blank" rel="noopener" aria-label="Conversar com a Silvana Balas pelo WhatsApp (abre em nova aba)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.58 14.85L2 22l5.3-1.39A9.96 9.96 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.14.83.84-3.06-.2-.31a8.23 8.23 0 1 1 6.98 3.86Zm4.52-6.17c-.25-.13-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5.11-.11.25-.29.38-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.41-.56-.42h-.48c-.16 0-.43.06-.65.31-.23.25-.86.85-.86 2.07s.88 2.39 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.08 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.47-.29Z"/></svg><span>Fale com a gente</span></a>
 </body>
 </html>
