@@ -526,3 +526,40 @@ footer a:hover{color:var(--gold)}
 @media (max-width: 600px) {
   .kit-order-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+html.gsap-anchor-scroll { scroll-behavior: auto; }
+
+.kits-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.kits-controls output { font-size: .85rem; color: var(--mut); }
+.kits-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--g7);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--g7);
+  font: inherit;
+  cursor: pointer;
+}
+.kits-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+
+@media (max-width: 900px) {
+  .kits {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 5px 5px 12px;
+    scroll-padding: 5px;
+  }
+  .kits .kit { flex: 0 0 87%; scroll-snap-align: start; }
+}

@@ -84,3 +84,85 @@
     };
   });
 })();
+
+/* Rolagem até âncoras e transição de altura nos detalhes do pedido. */
+(function () {
+  var gsap = window.gsap;
+  if (!gsap) return;
+
+  var ScrollToPlugin = window.ScrollToPlugin;
+  var details = document.getElementById('detalhes-pedido');
+  var summary = details && details.querySelector('summary');
+  var body = details && details.querySelector('.blk-body');
+  var root = document.documentElement;
+  if (ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+    var scrollTween;
+    var detailsTween;
+    var closing = false;
+
+    function scrollToAnchor(event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link || !link.hash || event.defaultPrevented || event.button ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target) return;
+      var destination = document.getElementById(link.hash.slice(1));
+      if (!destination) return;
+
+      event.preventDefault();
+      if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+      if (!destination.hasAttribute('tabindex')) destination.setAttribute('tabindex', '-1');
+      destination.focus({ preventScroll: true });
+
+      if (scrollTween) scrollTween.kill();
+      var offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      scrollTween = gsap.to(window, {
+        scrollTo: { y: destination.id === 'topo' ? 0 : destination, offsetY: offset, autoKill: true },
+        duration: .58,
+        ease: 'power2.inOut'
+      });
+    }
+
+    function animateDetails(event) {
+      event.preventDefault();
+      var wasOpen = details.open;
+      closing = wasOpen && !closing;
+      if (detailsTween) detailsTween.kill();
+      if (!wasOpen) {
+        details.open = true;
+        gsap.set(body, { height: 0, marginTop: 0 });
+      }
+
+      detailsTween = gsap.to(body, {
+        height: closing ? 0 : 'auto',
+        marginTop: closing ? 0 : 20,
+        overflow: 'hidden',
+        duration: .36,
+        ease: 'power2.inOut',
+        onComplete: function () {
+          if (closing) details.open = false;
+          closing = false;
+          gsap.set(body, { clearProps: 'height,marginTop,overflow' });
+        }
+      });
+    }
+
+    if (ScrollToPlugin) {
+      root.classList.add('gsap-anchor-scroll');
+      document.addEventListener('click', scrollToAnchor);
+    }
+    if (summary && body) summary.addEventListener('click', animateDetails);
+
+    return function () {
+      root.classList.remove('gsap-anchor-scroll');
+      document.removeEventListener('click', scrollToAnchor);
+      if (scrollTween) scrollTween.kill();
+      if (summary) summary.removeEventListener('click', animateDetails);
+      if (detailsTween) {
+        detailsTween.kill();
+        if (closing) details.open = false;
+        gsap.set(body, { clearProps: 'height,marginTop,overflow' });
+      }
+    };
+  });
+})();
