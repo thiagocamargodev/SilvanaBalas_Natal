@@ -467,38 +467,6 @@ footer a:hover{color:var(--gold)}
 }
 
 
-/* Entradas de rolagem: aparecem a cada retorno ao campo de visao. */
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-enter:not(:focus-within) {
-    animation: scroll-entrance var(--entry-duration, 400ms) cubic-bezier(.22,.61,.36,1)
-      var(--entry-delay, 0ms) backwards;
-  }
-
-  .sec-head, .blk-h, .order-details > summary { --entry-offset: 18px; }
-
-  .kit, .flavor-card {
-    --entry-offset: 36px;
-    --entry-scale: .95;
-    --entry-duration: 470ms;
-    --entry-lift: -4px;
-  }
-
-  @keyframes scroll-entrance {
-    from {
-      opacity: 0;
-      transform: translateY(var(--entry-offset, 23px)) scale(var(--entry-scale, 1));
-    }
-    77% {
-      opacity: 1;
-      transform: translateY(var(--entry-lift, 0px)) scale(1);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .kit, .kit:hover, .kit[data-on="true"], .flavor-card {
     transition: translate 220ms ease;
