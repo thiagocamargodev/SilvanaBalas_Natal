@@ -37,12 +37,21 @@
   var MAX_KITS = 50;
   var kitInicialPreenchido = false;
 
-  // Data de hoje no formato AAAA-MM-DD, ajustada ao fuso do usuário.
-  // Usada como data mínima do campo "Para quando você precisa?".
-  var hoje = new Date();
-  hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
-  var hojeISO = hoje.toISOString().slice(0, 10);
-  $("data").min = hojeISO;
+  // Dias corridos pela data da loja, inclusive quando o cliente está em outro fuso.
+  function atualizarPrazo() {
+    var partes = new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo", year: "numeric", month: "numeric", day: "numeric"
+    }).formatToParts(new Date());
+    var local = {};
+    partes.forEach(function (p) { local[p.type] = Number(p.value); });
+    var inicio = new Date(Date.UTC(local.year, local.month - 1, local.day + 2));
+    $("data").min = inicio.toISOString().slice(0, 10);
+    $("data-ajuda").textContent = "Primeira data disponível: " + dataBR($("data").min) +
+      ". Reserve com pelo menos dois dias de antecedência. A Silvana confirma pelo WhatsApp.";
+  }
+  atualizarPrazo();
+  $("data").addEventListener("focus", atualizarPrazo);
+  window.addEventListener("pageshow", atualizarPrazo);
 
 
   /* ------------------------------------------------------------------
@@ -221,13 +230,12 @@
       primeiro = primeiro || semSabor[0].sabor;
     }
 
-    // Se houver erro na data, exibe o campo mesmo com os detalhes recolhidos.
+    atualizarPrazo();
     var data = $("data");
     if (data.validity.badInput || data.validity.rangeUnderflow) {
-      $("detalhes-pedido").open = true;
       $("e-data").textContent = data.validity.badInput
         ? "Informe uma data completa ou deixe o campo vazio."
-        : "Escolha uma data a partir de hoje.";
+        : "Escolha uma data a partir de " + dataBR(data.min) + ".";
       data.setAttribute("aria-invalid", "true");
       primeiro = primeiro || data;
     }

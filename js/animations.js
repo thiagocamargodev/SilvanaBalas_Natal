@@ -46,8 +46,8 @@
     document.querySelectorAll([
       '.sec-head', '.kit', '.flavor-card', '.blk-h', '.blk-body > *',
       '.order-details > summary', '.preview h3', '.review .wrap > *',
-      '.about .wrap > *', '.candy-intro .wrap > *',
-      '.candy-detail .detail-grid > *', '.footer-main > *', '.footer-bottom'
+      '.about .wrap > *', '.story-intro .wrap > *',
+      '.chapter .wrap > *', '.footer-main > *', '.footer-bottom'
     ].join(', ')).forEach(function (target) {
       // Campos recolhidos passam a fazer parte do fluxo quando a pessoa abre a etapa.
       if (target.closest('details') && !target.matches('summary')) return;
