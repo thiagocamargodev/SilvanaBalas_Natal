@@ -1,87 +1,88 @@
-/* Entradas do banner e das seções sem interferir na navegação ou no pedido. */
+/* Destaques com altura estável e controle de reprodução. */
 (function () {
-  var gsap = window.gsap;
-  var ScrollTrigger = window.ScrollTrigger;
-  if (!gsap || !ScrollTrigger) return;
+  const root = document.querySelector('.banners');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.hero')];
+  const controls = root.querySelector('.banner-controls');
+  const buttons = controls.querySelectorAll('[aria-pressed]');
+  const toggle = controls.querySelector('.rotation');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, paused = reduced.matches, timer;
+  controls.hidden = false;
 
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
-    var entries = [];
-    var content = document.querySelector('main');
+  function schedule() {
+    clearTimeout(timer);
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', paused ? 'Reproduzir banners' : 'Pausar banners');
+    if (!paused && !document.hidden && !slides[current].contains(document.activeElement)) {
+      timer = setTimeout(() => show(1 - current), 6500);
+    }
+  }
 
-    function replayOnScroll(trigger, targets, animation) {
-      entries.push({ targets: targets, animation: animation });
-
-      function replay(state) {
-        if (state.isActive && !targets.some(function (target) {
-          return target.contains(document.activeElement);
-        })) animation.restart(true);
+  function show(index) {
+    if (index !== current) {
+      const next = slides[index];
+      const previous = slides[current];
+      current = index;
+      previous.inert = true;
+      next.inert = false;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      if (window.gsap && !reduced.matches) {
+        gsap.killTweensOf(slides);
+        gsap.fromTo(previous, {opacity: 1, visibility: 'visible'}, {
+          autoAlpha: 0, duration: .85, ease: 'sine.inOut', clearProps: 'opacity,visibility'
+        });
+        gsap.fromTo(next, {autoAlpha: 0}, {
+          autoAlpha: 1, duration: .85, ease: 'sine.inOut', clearProps: 'opacity,visibility'
+        });
+        gsap.fromTo(next.querySelectorAll('.hero-copy > *'), {y: 14}, {
+          y: 0, stagger: .055, ease: 'power2.out', duration: 1, overwrite: true, clearProps: 'transform'
+        });
       }
-
-      ScrollTrigger.create({
-        trigger: trigger,
-        start: 'clamp(top 94%)',
-        end: 'bottom top',
-        onEnter: replay,
-        onEnterBack: replay
-      });
     }
+    schedule();
+  }
 
-    var hero = document.querySelector('.hero');
-    if (hero) {
-      var photo = hero.querySelector('.hero-photo img');
-      var copy = Array.from(hero.querySelector('.hero-copy').children);
-      var intro = gsap.timeline({ paused: true });
-      intro.fromTo(photo, { opacity: .5, scale: 1.045 }, {
-        opacity: 1, scale: 1, duration: .55, ease: 'power2.out',
-        immediateRender: false, clearProps: 'opacity,transform'
-      }, 0);
-      intro.fromTo(copy, { opacity: 0, y: 22 }, {
-        opacity: 1, y: 0, duration: .42, stagger: .05, ease: 'power3.out',
-        immediateRender: false, clearProps: 'opacity,transform'
-      }, .02);
-      replayOnScroll(hero, copy, intro);
-    }
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  toggle.addEventListener('click', () => { paused = !paused; schedule(); });
+  reduced.addEventListener('change', () => { paused = reduced.matches; schedule(); });
+  root.addEventListener('focusin', schedule);
+  root.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+})();
 
-    document.querySelectorAll([
-      '.sec-head', '.kit', '.flavor-card', '.blk-h', '.blk-body > *',
+/* Cada elemento aparece uma vez, sem repetir a animação ao voltar. */
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const groups = [
+      '.sec-head > *', '.kit', '.flavor-card', '.blk-h', '.blk-body > *',
       '.order-details > summary', '.preview h3', '.review .wrap > *',
-      '.about .wrap > *', '.story-intro .wrap > *',
-      '.chapter .wrap > *', '.footer-main > *', '.footer-bottom'
-    ].join(', ')).forEach(function (target) {
-      // Campos recolhidos passam a fazer parte do fluxo quando a pessoa abre a etapa.
-      if (target.closest('details') && !target.matches('summary')) return;
-      var card = target.matches('.kit, .flavor-card');
-      var index = Array.prototype.indexOf.call(target.parentElement.children, target);
-      var entry = gsap.fromTo(target, {
-        opacity: 0, y: card ? 32 : 16, scale: card ? .965 : 1
-      }, {
-        opacity: 1, y: 0, scale: 1, duration: card ? .47 : .4,
-        delay: card ? (index % 4) * .04 : 0,
-        ease: card ? 'back.out(1.12)' : 'power3.out',
-        paused: true, immediateRender: false, clearProps: 'opacity,transform'
+      '.about img', '.about .wrap > div > *', '.story-intro .wrap > *',
+      '.chapter img', '.chapter .wrap > div > *', '.footer-main > *', '.footer-bottom'
+    ];
+    const entries = new Map();
+    document.querySelectorAll(groups.join(',')).forEach(el => {
+      if (el.closest('details') && !el.matches('summary')) return;
+      const card = el.matches('.kit, .flavor-card');
+      const index = Array.from(el.parentElement.children).indexOf(el);
+      const tween = gsap.fromTo(el, {opacity: 0, y: 24}, {
+        opacity: 1, y: 0, duration: 1.05, ease: 'power2.out',
+        delay: card ? (index % 4) * .09 : 0,
+        clearProps: 'opacity,transform',
+        scrollTrigger: {trigger: el, start: 'clamp(top 94%)', once: true}
       });
-      replayOnScroll(target, [target], entry);
+      entries.set(el, tween);
     });
-
-    function finishOnFocus(event) {
-      entries.forEach(function (entry) {
-        if (entry.targets.some(function (target) { return target.contains(event.target); })) {
-          entry.animation.progress(1).pause();
-        }
+    function revealFocused(event) {
+      entries.forEach((tween, el) => {
+        if (el.contains(event.target)) tween.progress(1);
       });
     }
-
-    document.addEventListener('focusin', finishOnFocus);
-    var resize = window.ResizeObserver && new ResizeObserver(function () {
-      ScrollTrigger.refresh(true);
-    });
-    if (resize && content) resize.observe(content);
-
-    return function () {
-      document.removeEventListener('focusin', finishOnFocus);
-      if (resize) resize.disconnect();
-    };
+    document.addEventListener('focusin', revealFocused);
+    return () => document.removeEventListener('focusin', revealFocused);
   });
 })();
 
