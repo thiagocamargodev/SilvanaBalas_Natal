@@ -20,3 +20,27 @@
   .chapter img{aspect-ratio:5/4}
   .chapter:first-of-type img{aspect-ratio:1}
 }
+.story-intro{
+  position:relative;
+  display:grid;
+  align-items:center;
+  min-height:calc(100vh - 66px);
+  min-height:calc(100svh - 66px);
+  padding:80px 0 116px;
+  background:radial-gradient(ellipse at center,#16412b 0%,var(--g9) 80%);
+}
+.story-down{
+  position:absolute;
+  bottom:clamp(20px,5vh,60px);
+  left:50%;
+  transform:translateX(-50%);
+  background:transparent;
+  border:0;
+  color:var(--gold2);
+  font:inherit;
+  font-size:.8rem;
+  letter-spacing:.09em;
+  cursor:pointer;
+  padding:8px;
+}
+.story-down span{display:block;font-size:1.5rem;line-height:1.3}

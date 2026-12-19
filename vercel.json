@@ -1,5 +1,15 @@
 {
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/balas.html", "destination": "/#sabores", "permanent": false }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/sobre.html", "destination": "/sobre", "permanent": true },
+    { "source": "/balas.html", "destination": "/sabores", "permanent": true },
+    { "source": "/balas", "destination": "/sabores", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/sobre", "destination": "/sobre.html" },
+    { "source": "/kits", "destination": "/" },
+    { "source": "/sabores", "destination": "/" },
+    { "source": "/pedido", "destination": "/" }
   ]
 }

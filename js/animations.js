@@ -52,6 +52,11 @@
   schedule();
 })();
 
+if (location.pathname === '/sobre' && !location.hash) {
+  history.scrollRestoration = 'manual';
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
 /* Cada elemento aparece uma vez, sem repetir a animação ao voltar. */
 (function () {
   if (!window.gsap || !window.ScrollTrigger) return;
@@ -67,12 +72,14 @@
     document.querySelectorAll(groups.join(',')).forEach(el => {
       if (el.closest('details') && !el.matches('summary')) return;
       const card = el.matches('.kit, .flavor-card');
+      const intro = el.closest('.story-intro');
+      const chapter = el.closest('.chapter');
       const index = Array.from(el.parentElement.children).indexOf(el);
       const tween = gsap.fromTo(el, {opacity: 0, y: 24}, {
         opacity: 1, y: 0, duration: 1.05, ease: 'power2.out',
-        delay: card ? (index % 4) * .09 : 0,
+        delay: intro ? index * .18 : card ? (index % 4) * .09 : 0,
         clearProps: 'opacity,transform',
-        scrollTrigger: {trigger: el, start: 'clamp(top 94%)', once: true}
+        scrollTrigger: {trigger: el, start: chapter ? 'clamp(top 88%)' : 'clamp(top 94%)', once: true}
       });
       entries.set(el, tween);
     });
@@ -86,43 +93,89 @@
   });
 })();
 
-/* Rolagem até âncoras e transição de altura nos detalhes do pedido. */
+/* As seções compartilham a página inicial e o pedido em andamento. */
 (function () {
-  var gsap = window.gsap;
-  if (!gsap) return;
+  const home = !!document.getElementById('kits');
+  const routes = home ? new Map([['/', 'topo'], ['/kits', 'kits'], ['/sabores', 'sabores'], ['/pedido', 'pedido']])
+                      : new Map([['/sobre', 'topo']]);
+  const gsap = window.gsap;
+  const plugin = window.ScrollToPlugin;
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let tween;
+  if (gsap && plugin) {
+    gsap.registerPlugin(plugin);
+    root.classList.add('gsap-anchor-scroll');
+  }
 
-  var ScrollToPlugin = window.ScrollToPlugin;
-  var details = document.getElementById('detalhes-pedido');
-  var summary = details && details.querySelector('summary');
-  var body = details && details.querySelector('.blk-body');
-  var root = document.documentElement;
-  if (ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
+  function go(path, animate) {
+    const el = document.getElementById(routes.get(path));
+    if (!el) return;
+    if (tween) tween.kill();
+    const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const top = path === '/' || path === '/sobre' ? 0 :
+      Math.max(0, el.getBoundingClientRect().top + scrollY - offset);
+    if (animate) {
+      el.setAttribute('tabindex', '-1');
+      el.focus({preventScroll: true});
+    }
+    if (animate && gsap && plugin && !reduced.matches) {
+      tween = gsap.to(window, {scrollTo: {y: top, autoKill: true}, duration: .65, ease: 'power2.inOut'});
+    } else {
+      window.scrollTo({top, behavior: 'instant'});
+    }
+  }
 
+  function restore() {
+    const old = location.hash.slice(1);
+    if (old) {
+      const match = [...routes].find(([, id]) => id === old);
+      const path = home && old === 'sobre' ? '/sobre' : match?.[0] || location.pathname;
+      if (path !== location.pathname && path === '/sobre') {
+        location.replace(path + location.search);
+        return;
+      }
+      history.replaceState(null, '', path + location.search);
+    }
+    go(location.pathname, false);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.origin !== location.origin || !routes.has(link.pathname) ||
+        event.defaultPrevented || event.button || link.target || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.pathname !== link.pathname) history.pushState(null, '', link.pathname);
+    go(link.pathname, true);
+  });
+  const down = document.querySelector('.story-down');
+  if (down) {
+    down.hidden = false;
+    down.addEventListener('click', () => {
+      const chapter = document.querySelector('.chapter');
+      chapter.setAttribute('tabindex', '-1');
+      chapter.focus({preventScroll: true});
+      chapter.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
+    });
+  }
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', restore);
+  window.addEventListener('load', () => {
+    if (location.hash || location.pathname !== '/') restore();
+  }, {once: true});
+})();
+
+/* Transição de altura nos detalhes do pedido. */
+(function () {
+  const gsap = window.gsap;
+  const details = document.getElementById('detalhes-pedido');
+  if (!gsap || !details) return;
+  const summary = details.querySelector('summary');
+  const body = details.querySelector('.blk-body');
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
-    var scrollTween;
     var detailsTween;
     var closing = false;
-
-    function scrollToAnchor(event) {
-      var link = event.target.closest('a[href^="#"]');
-      if (!link || !link.hash || event.defaultPrevented || event.button ||
-          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target) return;
-      var destination = document.getElementById(link.hash.slice(1));
-      if (!destination) return;
-
-      event.preventDefault();
-      if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
-      if (!destination.hasAttribute('tabindex')) destination.setAttribute('tabindex', '-1');
-      destination.focus({ preventScroll: true });
-
-      if (scrollTween) scrollTween.kill();
-      var offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      scrollTween = gsap.to(window, {
-        scrollTo: { y: destination.id === 'topo' ? 0 : destination, offsetY: offset, autoKill: true },
-        duration: .58,
-        ease: 'power2.inOut'
-      });
-    }
 
     function animateDetails(event) {
       event.preventDefault();
@@ -148,16 +201,9 @@
       });
     }
 
-    if (ScrollToPlugin) {
-      root.classList.add('gsap-anchor-scroll');
-      document.addEventListener('click', scrollToAnchor);
-    }
     if (summary && body) summary.addEventListener('click', animateDetails);
 
     return function () {
-      root.classList.remove('gsap-anchor-scroll');
-      document.removeEventListener('click', scrollToAnchor);
-      if (scrollTween) scrollTween.kill();
       if (summary) summary.removeEventListener('click', animateDetails);
       if (detailsTween) {
         detailsTween.kill();
