@@ -62,11 +62,27 @@ if (location.pathname === '/sobre' && !location.hash) {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // A moldura faz a entrada e a imagem acompanha a rolagem por dentro dela.
+    const opening = document.querySelector('.story-intro');
+    if (opening) {
+      gsap.to(opening.querySelector('.wrap'), {
+        yPercent: 38, ease: 'none',
+        scrollTrigger: {trigger: opening, start: 'top top', end: 'bottom top', scrub: .55}
+      });
+    }
+    document.querySelectorAll('.story-photo').forEach(frame => {
+      const photo = frame.querySelector('img');
+      gsap.fromTo(photo, {yPercent: -8, scale: 1.18}, {
+        yPercent: 8, ease: 'none',
+        scrollTrigger: {trigger: frame, start: 'top bottom', end: 'bottom top', scrub: .55}
+      });
+    });
+
     const groups = [
       '.sec-head > *', '.kit', '.flavor-card', '.blk-h', '.blk-body > *',
       '.order-details > summary', '.preview h3', '.review .wrap > *',
       '.about img', '.about .wrap > div > *', '.story-intro .wrap > *',
-      '.chapter img', '.chapter .wrap > div > *', '.footer-main > *', '.footer-bottom'
+      '.story-photo', '.chapter .wrap > div > *', '.footer-main > *', '.footer-bottom'
     ];
     const entries = new Map();
     document.querySelectorAll(groups.join(',')).forEach(el => {
